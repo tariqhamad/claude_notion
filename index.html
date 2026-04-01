@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run Claude Code FREE — The Complete Builder's Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #11111a;
+    --surface2: #16162200;
+    --border: rgba(255,255,255,0.07);
+    --border-bright: rgba(255,255,255,0.15);
+    --orange: #ff6b2b;
+    --orange-dim: rgba(255,107,43,0.12);
+    --orange-glow: rgba(255,107,43,0.25);
+    --green: #3ddc84;
+    --green-dim: rgba(61,220,132,0.1);
+    --blue: #4d9fff;
+    --blue-dim: rgba(77,159,255,0.1);
+    --yellow: #ffd166;
+    --yellow-dim: rgba(255,209,102,0.1);
+    --text: #e8e8f0;
+    --text-dim: #8888a0;
+    --text-dimmer: #55556a;
+    --code-bg: #0d0d18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── HERO GLOW ── */
+  .hero-glow {
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(255,107,43,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .nav-steps {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .nav-step {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-bright);
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none;
+  }
+
+  .nav-step:hover { background: var(--orange); }
+
+  .nav-by {
+    font-size: 12px;
+    color: var(--text-dimmer);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── MAIN ── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 120px 24px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 60px 0 80px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 80px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,107,43,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 .accent {
+    color: var(--orange);
+    display: block;
+  }
+
+  .hero h1 .sub {
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    color: var(--text-dimmer);
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-tag span { color: var(--green); }
+
+  .hero-terminal {
+    display: inline-block;
+    background: var(--code-bg);
+    border: 1px solid var(--border-bright);
+    border-radius: 10px;
+    padding: 16px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--green);
+    margin-top: 8px;
+    position: relative;
+  }
+
+  .hero-terminal::before {
+    content: '$ ';
+    color: var(--text-dimmer);
+  }
+
+  .hero-terminal .dots {
+    display: flex;
+    gap: 5px;
+    position: absolute;
+    top: 10px;
+    left: 14px;
+  }
+
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .hero-cmd {
+    padding-top: 20px;
+  }
+
+  /* ── SECTION ── */
+  section {
+    margin-bottom: 72px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    margin-top: 28px;
+  }
+
+  p {
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+
+  strong { color: var(--text); font-weight: 500; }
+
+  /* ── CONCEPT CARDS ── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  @media (max-width: 600px) {
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .concept-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-2px);
+  }
+
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .concept-card:hover::before { opacity: 1; }
+
+  .concept-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .concept-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .concept-card p {
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .concept-card.highlight {
+    border-color: rgba(255,107,43,0.3);
+    background: linear-gradient(135deg, var(--surface), rgba(255,107,43,0.05));
+    grid-column: 1 / -1;
+  }
+
+  .concept-card.highlight .trick-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* ── RAM TABLE ── */
+  .ram-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .ram-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ram-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: middle;
+  }
+
+  .ram-table tr:last-child td { border-bottom: none; }
+
+  .ram-table tr { transition: background 0.2s; }
+  .ram-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .ram-table tr.recommended td { background: rgba(255,107,43,0.06); }
+
+  .ram-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 700;
+  }
+
+  .badge-green { background: var(--green-dim); color: var(--green); }
+  .badge-yellow { background: var(--yellow-dim); color: var(--yellow); }
+  .badge-blue { background: var(--blue-dim); color: var(--blue); }
+  .badge-orange { background: var(--orange-dim); color: var(--orange); }
+
+  .code-inline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+    color: var(--green);
+  }
+
+  /* ── STEP HEADER ── */
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .step-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  .step-title { flex: 1; }
+  .step-title h2 { margin-bottom: 6px; }
+  .step-title p { margin: 0; font-size: 14px; }
+
+  /* ── OS TABS ── */
+  .os-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .os-tab {
+    padding: 10px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-dimmer);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .os-tab:hover { color: var(--text-dim); }
+  .os-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+  .os-content { display: none; }
+  .os-content.active { display: block; }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .code-dots { display: flex; gap: 5px; }
+  .code-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .code-lang {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dimmer);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .copy-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dimmer);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .copy-btn:hover { color: var(--text); border-color: var(--border-bright); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+  pre {
+    padding: 20px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-dim);
+  }
+
+  pre .cmd { color: var(--green); }
+  pre .comment { color: var(--text-dimmer); }
+  pre .flag { color: var(--orange); }
+  pre .string { color: var(--yellow); }
+  pre .keyword { color: var(--blue); }
+
+  /* ── OS BLOCK WRAPPER ── */
+  .os-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .os-block-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── TIP BOX ── */
+  .tip-box {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .tip-box.green { background: var(--green-dim); border: 1px solid rgba(61,220,132,0.2); }
+  .tip-box.orange { background: var(--orange-dim); border: 1px solid rgba(255,107,43,0.2); }
+  .tip-box.yellow { background: var(--yellow-dim); border: 1px solid rgba(255,209,102,0.2); }
+  .tip-box.blue { background: var(--blue-dim); border: 1px solid rgba(77,159,255,0.2); }
+
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .tip-box p { margin: 0; color: var(--text-dim); }
+  .tip-box strong { color: var(--text); }
+
+  /* ── VERIFY ── */
+  .verify-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: var(--green-dim);
+    border: 1px solid rgba(61,220,132,0.2);
+    border-radius: 10px;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  .verify-row .check { font-size: 18px; }
+  .verify-row .label { color: var(--text-dimmer); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 2px; }
+  .verify-row .cmd { color: var(--green); }
+
+  /* ── MODEL CARDS ── */
+  .model-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .model-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: start;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .model-card:hover {
+    border-color: var(--border-bright);
+    transform: translateX(4px);
+  }
+
+  .model-card.best {
+    border-color: rgba(255,107,43,0.4);
+    background: linear-gradient(135deg, var(--surface), rgba(255,107,43,0.05));
+  }
+
+  .model-rank {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .model-info h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .model-info .model-desc {
+    font-size: 13px;
+    color: var(--text-dimmer);
+    margin-bottom: 8px;
+  }
+
+  .model-info .model-cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 10px;
+    display: inline-block;
+  }
+
+  .model-specs {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .model-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dimmer);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CLAUDE.MD ── */
+  .claudemd-block {
+    background: linear-gradient(135deg, rgba(255,107,43,0.08), rgba(77,159,255,0.05));
+    border: 1px solid rgba(255,107,43,0.25);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 28px 0;
+  }
+
+  .claudemd-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .claudemd-title .secret-tag {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--orange);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ── TROUBLESHOOT ── */
+  .trouble-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .trouble-q {
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    transition: background 0.2s;
+    user-select: none;
+  }
+
+  .trouble-q:hover { background: rgba(255,255,255,0.04); }
+
+  .trouble-q .arrow {
+    font-size: 12px;
+    color: var(--text-dimmer);
+    transition: transform 0.3s;
+  }
+
+  .trouble-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    padding: 0 20px;
+    font-size: 14px;
+    color: var(--text-dim);
+    background: var(--code-bg);
+  }
+
+  .trouble-a.open {
+    max-height: 300px;
+    padding: 16px 20px;
+  }
+
+  .trouble-item.open .trouble-q .arrow {
+    transform: rotate(180deg);
+  }
+
+  /* ── PRO TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  @media (max-width: 560px) {
+    .tips-grid { grid-template-columns: 1fr; }
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .tip-card:hover { border-color: var(--border-bright); }
+
+  .tip-card .tip-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .tip-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .tip-card p { font-size: 13px; margin: 0; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(255,107,43,0.12), rgba(77,159,255,0.06));
+    border: 1px solid rgba(255,107,43,0.25);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(ellipse, rgba(255,107,43,0.2), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .cta-section p {
+    max-width: 460px;
+    margin: 0 auto 28px;
+  }
+
+  .cta-comment {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--orange);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 14px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 40px rgba(255,107,43,0.3);
+  }
+
+  .cta-comment:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 60px rgba(255,107,43,0.5);
+  }
+
+  .cta-sub {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-dimmer);
+  }
+
+  .cta-sub a {
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-dimmer);
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer a { color: var(--orange); text-decoration: none; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+    margin: 60px 0;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-glow"></div>
+
+<nav>
+  <div class="nav-logo">Claude Code × Ollama</div>
+  <div class="nav-steps">
+    <a href="#what" class="nav-step" title="What is this"></a>
+    <a href="#hardware" class="nav-step" title="Hardware"></a>
+    <a href="#step1" class="nav-step" title="Install Ollama"></a>
+    <a href="#step2" class="nav-step" title="Download Model"></a>
+    <a href="#step3" class="nav-step" title="Install Claude Code"></a>
+    <a href="#step4" class="nav-step" title="Connect"></a>
+    <a href="#claudemd" class="nav-step" title="CLAUDE.md"></a>
+    <a href="#tips" class="nav-step" title="Tips"></a>
+  </div>
+  <div class="nav-by">by @tariqhamad</div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero fade-in">
+    <div class="hero-badge">Builder's Guide — Updated April 2026</div>
+    <h1>
+      Run <span class="accent">Claude Code</span>
+      <span class="sub">FREE. Locally. Forever.</span>
+    </h1>
+    <div class="hero-meta">
+      <div class="hero-tag">✦ <span>No API Key</span></div>
+      <div class="hero-tag">✦ <span>No Subscription</span></div>
+      <div class="hero-tag">✦ <span>100% Private</span></div>
+      <div class="hero-tag">✦ <span>macOS · Windows · Linux</span></div>
+    </div>
+    <div class="hero-terminal">
+      <div class="dots">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <div class="hero-cmd">ollama run glm-4.7-flash</div>
+    </div>
+  </div>
+
+  <!-- WHAT IS THIS -->
+  <section id="what" class="fade-in">
+    <div class="section-label">00 — Understand First</div>
+    <h2>What You're Actually Doing</h2>
+    <p>Most guides skip straight to commands. That's why people get stuck. Read this first — it takes 60 seconds and will make every step make sense.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <span class="concept-icon">🤖</span>
+        <h4>Claude Code</h4>
+        <p>Anthropic's AI assistant that lives in your terminal. It reads your files, writes code, runs tests, and fixes bugs — like a developer sitting next to you. Normally costs money via their API.</p>
+      </div>
+      <div class="concept-card">
+        <span class="concept-icon">🦙</span>
+        <h4>Ollama</h4>
+        <p>An app that downloads and runs AI models directly on your computer — like having ChatGPT installed locally. Completely free. Works offline. Nothing sent to the cloud.</p>
+      </div>
+      <div class="concept-card highlight">
+        <div class="trick-label">⚡ The January 2026 Update — This Is The Key</div>
+        <h4>Why This Works Now</h4>
+        <p>Ollama updated to speak the <strong>exact same API language</strong> that Claude Code uses to talk to Anthropic's servers. So you simply point Claude Code at your local Ollama instead of Anthropic. Claude Code thinks it's talking to Anthropic — but it's actually talking to your own machine. <strong>Result: free, private, offline AI coding assistant.</strong></p>
+      </div>
+    </div>
+
+    <div class="tip-box green">
+      <div class="tip-icon">🔒</div>
+      <p><strong>Privacy guarantee:</strong> Nothing you type, no code you write, no file Claude reads ever leaves your machine. Perfect for client work, proprietary projects, and sensitive data.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HARDWARE -->
+  <section id="hardware" class="fade-in">
+    <div class="section-label">00.5 — Read This Before Anything Else</div>
+    <h2>Check Your Hardware First</h2>
+    <p>This is what every other guide skips. Your RAM determines which model you can run. Pick the wrong one and everything will feel painfully slow.</p>
+
+    <table class="ram-table">
+      <thead>
+        <tr>
+          <th>RAM</th>
+          <th>Model</th>
+          <th>Pull Command</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ram-badge badge-green">8–16 GB</span></td>
+          <td><code class="code-inline">qwen2.5-coder:7b</code></td>
+          <td><code class="code-inline">ollama pull qwen2.5-coder:7b</code></td>
+          <td style="color:var(--text-dimmer); font-size:13px;">Learning & simple tasks</td>
+        </tr>
+        <tr>
+          <td><span class="ram-badge badge-yellow">16–32 GB</span></td>
+          <td><code class="code-inline">gpt-oss:20b</code></td>
+          <td><code class="code-inline">ollama pull gpt-oss:20b</code></td>
+          <td style="color:var(--text-dimmer); font-size:13px;">Balanced performance</td>
+        </tr>
+        <tr class="recommended">
+          <td><span class="ram-badge badge-orange">32 GB ⭐</span></td>
+          <td><code class="code-inline">glm-4.7-flash</code></td>
+          <td><code class="code-inline">ollama pull glm-4.7-flash</code></td>
+          <td style="color:var(--orange); font-size:13px; font-weight:500;">Recommended sweet spot</td>
+        </tr>
+        <tr>
+          <td><span class="ram-badge badge-blue">32–64 GB</span></td>
+          <td><code class="code-inline">devstral-small-2</code></td>
+          <td><code class="code-inline">ollama pull devstral-small-2</code></td>
+          <td style="color:var(--text-dimmer); font-size:13px;">Agentic engineering</td>
+        </tr>
+        <tr>
+          <td><span class="ram-badge badge-blue">64 GB+</span></td>
+          <td><code class="code-inline">qwen3-coder:30b</code></td>
+          <td><code class="code-inline">ollama pull qwen3-coder:30b</code></td>
+          <td style="color:var(--text-dimmer); font-size:13px;">Large codebases, power users</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>How to check your RAM</h3>
+    <div class="concept-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="concept-card" style="padding: 16px;">
+        <span class="concept-icon" style="font-size:20px;">🍎</span>
+        <h4 style="font-size:13px;">macOS</h4>
+        <p style="font-size:12px;">Apple menu → About This Mac → Memory</p>
+      </div>
+      <div class="concept-card" style="padding: 16px;">
+        <span class="concept-icon" style="font-size:20px;">🪟</span>
+        <h4 style="font-size:13px;">Windows</h4>
+        <p style="font-size:12px;">Right-click This PC → Properties</p>
+      </div>
+      <div class="concept-card" style="padding: 16px;">
+        <span class="concept-icon" style="font-size:20px;">🐧</span>
+        <h4 style="font-size:13px;">Linux</h4>
+        <p style="font-size:12px;">Open terminal → type <code class="code-inline">free -h</code></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STEP 1 -->
+  <section id="step1" class="fade-in">
+    <div class="step-header">
+      <div class="step-number">01</div>
+      <div class="step-title">
+        <div class="section-label">Step 1</div>
+        <h2>Install Ollama</h2>
+        <p>Ollama is the silent engine that runs AI models on your machine. Install it once, use it forever.</p>
+      </div>
+    </div>
+
+    <div class="os-tabs" id="tabs1">
+      <div class="os-tab active" onclick="switchTab('tabs1','mac1')">🍎 macOS</div>
+      <div class="os-tab" onclick="switchTab('tabs1','win1')">🪟 Windows</div>
+      <div class="os-tab" onclick="switchTab('tabs1','linux1')">🐧 Linux</div>
+    </div>
+
+    <div id="mac1" class="os-content active">
+      <div class="code-block" style="border-radius: 0 0 10px 10px; border-top: none;">
+        <div style="padding: 16px 20px; color: var(--text-dim); font-size: 14px; line-height: 1.8;">
+          1. Go to <strong style="color: var(--orange);">ollama.com</strong> → click the big <strong>Download</strong> button<br>
+          2. Open the downloaded <code class="code-inline">.dmg</code> file<br>
+          3. Drag Ollama into your <strong>Applications</strong> folder<br>
+          4. Launch Ollama → look for the <strong>🦙 icon in your menu bar</strong> (top-right of screen)<br>
+          5. Open <strong>Terminal</strong> (Cmd+Space → type "Terminal" → Enter)
+        </div>
+      </div>
+    </div>
+
+    <div id="win1" class="os-content">
+      <div class="code-block" style="border-radius: 0 0 10px 10px; border-top: none;">
+        <div style="padding: 16px 20px; color: var(--text-dim); font-size: 14px; line-height: 1.8;">
+          <div class="tip-box yellow" style="margin: 0 0 16px;">
+            <div class="tip-icon">⚠️</div>
+            <p><strong>Do this first:</strong> Enable WSL2 before anything else. Search "Turn Windows features on or off" → check "Windows Subsystem for Linux" → restart. This makes everything work smoothly. Most guides skip this step.</p>
+          </div>
+          1. Go to <strong style="color: var(--orange);">ollama.com</strong> → click Download<br>
+          2. Run the <code class="code-inline">.exe</code> installer<br>
+          3. Open <strong>PowerShell</strong> (search in Start menu)
+        </div>
+      </div>
+    </div>
+
+    <div id="linux1" class="os-content">
+      <div class="code-block" style="border-radius: 0 0 10px 10px; border-top: none;">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+          <span class="code-lang">bash</span>
+          <button class="copy-btn" onclick="copyCode(this, 'curl -fsSL https://ollama.com/install.sh | sh')">copy</button>
+        </div>
+        <pre><span class="cmd">curl</span> <span class="flag">-fsSL</span> https://ollama.com/install.sh | <span class="cmd">sh</span></pre>
+      </div>
+    </div>
+
+    <div class="verify-row">
+      <span class="check">✅</span>
+      <div>
+        <span class="label">Verify installation</span>
+        <span class="cmd">ollama --version</span>
+        <span style="color: var(--text-dimmer); font-size: 11px; margin-left: 12px;">→ Need v0.14.0 or higher</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STEP 2 -->
+  <section id="step2" class="fade-in">
+    <div class="step-header">
+      <div class="step-number">02</div>
+      <div class="step-title">
+        <div class="section-label">Step 2</div>
+        <h2>Download Your Model</h2>
+        <p>A model is the AI brain. Download it once — it lives on your machine permanently.</p>
+      </div>
+    </div>
+
+    <div class="model-cards">
+      <div class="model-card">
+        <div class="model-rank">🟢</div>
+        <div class="model-info">
+          <h4>qwen2.5-coder:7b</h4>
+          <div class="model-desc">Lightweight, fast, beginner-friendly. Great for getting started and simple tasks.</div>
+          <span class="model-cmd">ollama pull qwen2.5-coder:7b</span>
+        </div>
+        <div class="model-specs">
+          <span class="ram-badge badge-green">8–16 GB</span>
+          <span class="model-spec">Starter</span>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-rank">🟡</div>
+        <div class="model-info">
+          <h4>gpt-oss:20b</h4>
+          <div class="model-desc">Stronger reasoning and logic. Good balance for mid-range laptops.</div>
+          <span class="model-cmd">ollama pull gpt-oss:20b</span>
+        </div>
+        <div class="model-specs">
+          <span class="ram-badge badge-yellow">16–32 GB</span>
+          <span class="model-spec">Balanced</span>
+        </div>
+      </div>
+
+      <div class="model-card best">
+        <div class="model-rank">⭐</div>
+        <div class="model-info">
+          <h4>glm-4.7-flash <span style="color:var(--orange); font-size:11px; font-family:'JetBrains Mono';">RECOMMENDED</span></h4>
+          <div class="model-desc">Best all-rounder. Excellent tool-calling (critical for Claude Code). 128K context. Fast responses. This is the one most people should use.</div>
+          <span class="model-cmd">ollama pull glm-4.7-flash</span>
+        </div>
+        <div class="model-specs">
+          <span class="ram-badge badge-orange">32 GB</span>
+          <span class="model-spec">128K ctx</span>
+          <span class="model-spec">Tool-calling ✓</span>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-rank">🔵</div>
+        <div class="model-info">
+          <h4>devstral-small-2</h4>
+          <div class="model-desc">Built specifically for software engineering agents. Great for agentic, multi-step workflows.</div>
+          <span class="model-cmd">ollama pull devstral-small-2</span>
+        </div>
+        <div class="model-specs">
+          <span class="ram-badge badge-blue">32–64 GB</span>
+          <span class="model-spec">Agentic</span>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-rank">🟣</div>
+        <div class="model-info">
+          <h4>qwen3-coder:30b</h4>
+          <div class="model-desc">RL-trained for multi-step coding. 256K context. Handles massive codebases. For power users only.</div>
+          <span class="model-cmd">ollama pull qwen3-coder:30b</span>
+        </div>
+        <div class="model-specs">
+          <span class="ram-badge badge-blue">64 GB+</span>
+          <span class="model-spec">256K ctx</span>
+          <span class="model-spec">Power user</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Test Your Model</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" onclick="copyCode(this, 'ollama run glm-4.7-flash')">copy</button>
+      </div>
+      <pre><span class="cmd">ollama run</span> glm-4.7-flash
+<span class="comment"># Type "hello" → if you get a reply, you're ready</span>
+<span class="comment"># Type /bye to exit</span></pre>
+    </div>
+
+    <div class="tip-box yellow">
+      <div class="tip-icon">⚡</div>
+      <p><strong>Cold start is normal.</strong> The first prompt after launching takes 20–30 seconds as the model loads into RAM. Every prompt after that is fast. Fix this by running:</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" onclick="copyCode(this, 'export OLLAMA_KEEP_ALIVE=30m')">copy</button>
+      </div>
+      <pre><span class="keyword">export</span> OLLAMA_KEEP_ALIVE=<span class="string">30m</span>
+<span class="comment"># Add to ~/.zshrc or ~/.bashrc to make permanent</span></pre>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STEP 3 -->
+  <section id="step3" class="fade-in">
+    <div class="step-header">
+      <div class="step-number">03</div>
+      <div class="step-title">
+        <div class="section-label">Step 3</div>
+        <h2>Install Claude Code</h2>
+        <p>The terminal tool from Anthropic. One command and you're done.</p>
+      </div>
+    </div>
+
+    <div class="os-tabs" id="tabs3">
+      <div class="os-tab active" onclick="switchTab('tabs3','mac3')">🍎 Mac / Linux / WSL</div>
+      <div class="os-tab" onclick="switchTab('tabs3','win3')">🪟 Windows CMD</div>
+    </div>
+
+    <div id="mac3" class="os-content active">
+      <div class="code-block" style="border-radius: 0 0 10px 10px; border-top: none;">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+          <span class="code-lang">bash</span>
+          <button class="copy-btn" onclick="copyCode(this, 'curl -fsSL https://claude.ai/install.sh | bash')">copy</button>
+        </div>
+        <pre><span class="cmd">curl</span> <span class="flag">-fsSL</span> https://claude.ai/install.sh | <span class="cmd">bash</span></pre>
+      </div>
+    </div>
+
+    <div id="win3" class="os-content">
+      <div class="code-block" style="border-radius: 0 0 10px 10px; border-top: none;">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+          <span class="code-lang">cmd</span>
+          <button class="copy-btn" onclick="copyCode(this, 'curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd')">copy</button>
+        </div>
+        <pre><span class="cmd">curl</span> <span class="flag">-fsSL</span> https://claude.ai/install.cmd <span class="flag">-o</span> install.cmd <span class="comment">&&</span> install.cmd <span class="comment">&&</span> <span class="cmd">del</span> install.cmd</pre>
+      </div>
+    </div>
+
+    <div class="verify-row">
+      <span class="check">✅</span>
+      <div>
+        <span class="label">Verify installation</span>
+        <span class="cmd">claude --version</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STEP 4 -->
+  <section id="step4" class="fade-in">
+    <div class="step-header">
+      <div class="step-number">04</div>
+      <div class="step-title">
+        <div class="section-label">Step 4 — The Key Step</div>
+        <h2>Connect Claude Code to Ollama</h2>
+        <p>This is where the magic happens. You're telling Claude Code to use your local Ollama instead of Anthropic's servers.</p>
+      </div>
+    </div>
+
+    <div class="os-tabs" id="tabs4">
+      <div class="os-tab active" onclick="switchTab('tabs4','mac4')">🍎 Mac / Linux</div>
+      <div class="os-tab" onclick="switchTab('tabs4','win4')">🪟 Windows PowerShell</div>
+    </div>
+
+    <div id="mac4" class="os-content active">
+      <div class="code-block" style="border-radius: 0 0 10px 10px; border-top: none;">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+          <span class="code-lang">bash — paste all 3 lines</span>
+          <button class="copy-btn" onclick="copyCode(this, 'export ANTHROPIC_AUTH_TOKEN=ollama\nexport ANTHROPIC_API_KEY=\"\"\nexport ANTHROPIC_BASE_URL=http://localhost:11434')">copy</button>
+        </div>
+        <pre><span class="keyword">export</span> ANTHROPIC_AUTH_TOKEN=<span class="string">ollama</span>
+<span class="keyword">export</span> ANTHROPIC_API_KEY=<span class="string">""</span>
+<span class="keyword">export</span> ANTHROPIC_BASE_URL=<span class="string">http://localhost:11434</span></pre>
+      </div>
+    </div>
+
+    <div id="win4" class="os-content">
+      <div class="code-block" style="border-radius: 0 0 10px 10px; border-top: none;">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+          <span class="code-lang">powershell</span>
+          <button class="copy-btn" onclick="copyCode(this, '$env:ANTHROPIC_AUTH_TOKEN=\"ollama\"\n$env:ANTHROPIC_API_KEY=\"\"\n$env:ANTHROPIC_BASE_URL=\"http://localhost:11434\"')">copy</button>
+        </div>
+        <pre><span class="keyword">$env</span>:ANTHROPIC_AUTH_TOKEN = <span class="string">"ollama"</span>
+<span class="keyword">$env</span>:ANTHROPIC_API_KEY = <span class="string">""</span>
+<span class="keyword">$env</span>:ANTHROPIC_BASE_URL = <span class="string">"http://localhost:11434"</span></pre>
+      </div>
+    </div>
+
+    <h3>Make It Permanent (Recommended)</h3>
+    <p>Add those 3 lines to your shell config so you never have to type them again:</p>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" onclick="copyCode(this, 'nano ~/.zshrc\n# Scroll to bottom, paste the 3 export lines, save with Ctrl+X → Y → Enter\nsource ~/.zshrc')">copy</button>
+      </div>
+      <pre><span class="cmd">nano</span> ~/.zshrc
+<span class="comment"># Scroll to bottom, paste the 3 export lines</span>
+<span class="comment"># Save: Ctrl+X → Y → Enter</span>
+<span class="cmd">source</span> ~/.zshrc   <span class="comment"># apply immediately</span></pre>
+    </div>
+
+    <h3>Launch Claude Code</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" onclick="copyCode(this, 'cd ~/my-project\nclaude --model glm-4.7-flash')">copy</button>
+      </div>
+      <pre><span class="cmd">cd</span> ~/my-project
+<span class="cmd">claude</span> <span class="flag">--model</span> glm-4.7-flash</pre>
+    </div>
+
+    <div class="tip-box green">
+      <div class="tip-icon">🎉</div>
+      <p><strong>You're live.</strong> Say yes to folder permissions when prompted, then start talking to Claude Code. Everything runs on your machine — nothing leaves it.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CLAUDE.MD -->
+  <section id="claudemd" class="fade-in">
+    <div class="section-label">Secret Weapon — Most Valuable Tip</div>
+
+    <div class="claudemd-block">
+      <div class="claudemd-title">
+        The CLAUDE.md File
+        <span class="secret-tag">Not in Other Guides</span>
+      </div>
+      <p style="margin-bottom: 20px;">Create a file called <code class="code-inline">CLAUDE.md</code> in your project root. Claude Code reads it automatically every single session — before you even type anything. Think of it as a <strong>permanent brief for your AI.</strong> No more re-explaining your stack, rules, or preferences every time you open a new session.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div>
+          <span class="code-lang">CLAUDE.md — Marketing & Automation Template</span>
+          <button class="copy-btn" onclick="copyCode(this, `# Project: [Your Project Name]\n\n## What This Is\n[One paragraph describing what the project does]\n\n## Tech Stack\n- Frontend: [e.g. Next.js 14, TypeScript, Tailwind]\n- Backend: [e.g. Python, FastAPI]\n- Database: [e.g. Supabase / PostgreSQL]\n- Automations: [e.g. n8n, HubSpot API, Claude API]\n\n## Rules — Always Follow These\n- Never modify the .env file\n- Always use TypeScript, never plain JavaScript\n- All API calls go through /lib/api.ts\n- Never delete existing functions, only extend\n\n## Coding Style\n- Descriptive variable names\n- Add comments for any complex logic\n- Functions under 30 lines\n- Prefer async/await over .then()\n\n## Current Priority\n[What you are working on right now]`)">copy template</button>
+        </div>
+        <pre><span class="comment"># Project: [Your Project Name]</span>
+
+<span class="keyword">## What This Is</span>
+[One paragraph describing what this project does]
+
+<span class="keyword">## Tech Stack</span>
+- Frontend: [e.g. Next.js 14, TypeScript, Tailwind]
+- Backend: [e.g. Python, FastAPI]
+- Database: [e.g. Supabase / PostgreSQL]
+- Automations: [e.g. n8n, HubSpot API, Claude API]
+
+<span class="keyword">## Rules — Always Follow These</span>
+- Never modify the .env file
+- Always use TypeScript, never plain JavaScript  
+- All API calls go through /lib/api.ts
+- Never delete existing functions, only extend
+
+<span class="keyword">## Coding Style</span>
+- Descriptive variable names
+- Add comments for any complex logic
+- Functions under 30 lines
+
+<span class="keyword">## Current Priority</span>
+[What you are working on right now]</pre>
+      </div>
+
+      <div class="concept-grid" style="margin-top: 20px;">
+        <div class="concept-card" style="padding: 16px;">
+          <h4 style="font-size:13px;">✦ Remembers Your Stack</h4>
+          <p style="font-size:12px;">Never explain your tech choices again. Claude knows your framework, libraries, and structure from line one.</p>
+        </div>
+        <div class="concept-card" style="padding: 16px;">
+          <h4 style="font-size:13px;">✦ Enforces Your Rules</h4>
+          <p style="font-size:12px;">Set hard rules — "never touch X file", "always use TypeScript" — and Claude will follow them every session.</p>
+        </div>
+        <div class="concept-card" style="padding: 16px;">
+          <h4 style="font-size:13px;">✦ Keeps Focus</h4>
+          <p style="font-size:12px;">Write your current priority at the bottom. Claude always knows what matters most right now.</p>
+        </div>
+        <div class="concept-card" style="padding: 16px;">
+          <h4 style="font-size:13px;">✦ Works Offline</h4>
+          <p style="font-size:12px;">Since everything is local, your CLAUDE.md and all your files are read right off your disk. Instant.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TROUBLESHOOTING -->
+  <section id="trouble" class="fade-in">
+    <div class="section-label">When Things Go Wrong</div>
+    <h2>Troubleshooting</h2>
+
+    <div class="trouble-item" onclick="toggleTrouble(this)">
+      <div class="trouble-q">
+        "ollama: command not found"
+        <span class="arrow">▼</span>
+      </div>
+      <div class="trouble-a">
+        Restart your terminal after installing Ollama. On Mac, make sure the 🦙 icon appears in your menu bar — Ollama needs to be running as a background app first.
+      </div>
+    </div>
+
+    <div class="trouble-item" onclick="toggleTrouble(this)">
+      <div class="trouble-q">
+        First prompt takes forever — then speeds up
+        <span class="arrow">▼</span>
+      </div>
+      <div class="trouble-a">
+        This is normal. The model is loading into RAM ("cold start"). Once loaded, everything is fast. Fix it permanently by adding <code class="code-inline">export OLLAMA_KEEP_ALIVE=30m</code> to your shell config. For all-day sessions, use <code class="code-inline">OLLAMA_KEEP_ALIVE=-1</code> to keep it loaded indefinitely.
+      </div>
+    </div>
+
+    <div class="trouble-item" onclick="toggleTrouble(this)">
+      <div class="trouble-q">
+        "model not found" error in Claude Code
+        <span class="arrow">▼</span>
+      </div>
+      <div class="trouble-a">
+        The model name must match exactly. Run <code class="code-inline">ollama list</code> to see the exact names of all downloaded models on your machine. Use that exact name after <code class="code-inline">--model</code>.
+      </div>
+    </div>
+
+    <div class="trouble-item" onclick="toggleTrouble(this)">
+      <div class="trouble-q">
+        Responses are very slow all the time
+        <span class="arrow">▼</span>
+      </div>
+      <div class="trouble-a">
+        You're running a model too large for your RAM. Switch to a smaller one. If you're on 32 GB and using qwen3-coder:30b, drop to glm-4.7-flash. If you're on 16 GB, use qwen2.5-coder:7b or gpt-oss:20b.
+      </div>
+    </div>
+
+    <div class="trouble-item" onclick="toggleTrouble(this)">
+      <div class="trouble-q">
+        Claude Code can't read or write files
+        <span class="arrow">▼</span>
+      </div>
+      <div class="trouble-a">
+        Type <code class="code-inline">/permissions</code> inside Claude Code and check what's allowed. By default, Bash access is denied. You can add allow rules from inside the tool. Also make sure you launched Claude Code from inside your actual project folder.
+      </div>
+    </div>
+
+    <div class="trouble-item" onclick="toggleTrouble(this)">
+      <div class="trouble-q">
+        Ollama not responding / connection refused
+        <span class="arrow">▼</span>
+      </div>
+      <div class="trouble-a">
+        Ollama isn't running. Start it manually by running <code class="code-inline">ollama serve</code> in a terminal window and keep that window open while you use Claude Code in a separate terminal.
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PRO TIPS -->
+  <section id="tips" class="fade-in">
+    <div class="section-label">Go Further</div>
+    <h2>Pro Tips</h2>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01 — Start Small</div>
+        <h4>Begin with the 7b Model</h4>
+        <p>Use <code class="code-inline">qwen2.5-coder:7b</code> just to verify everything works. Upgrade to a bigger model once you're confident the setup is correct.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02 — Always CD First</div>
+        <h4>Run From Your Project</h4>
+        <p>Always <code class="code-inline">cd your-project</code> before launching Claude Code. It reads your files from your current directory — context matters.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03 — Break It Down</div>
+        <h4>One Task at a Time</h4>
+        <p>Local models do much better with focused, specific requests. Don't ask it to "build an entire app." Ask it to do one thing, review, then continue.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04 — Marketing Use Cases</div>
+        <h4>Not Just for Developers</h4>
+        <p>Use Claude Code to process CSV exports, write automation scripts, build n8n workflows, and analyze data — all without spending a single API dollar.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05 — Keep Ollama Warm</div>
+        <h4>Skip Cold Starts</h4>
+        <p>Add <code class="code-inline">OLLAMA_KEEP_ALIVE=30m</code> to your shell config permanently. For long sessions, set it to <code class="code-inline">-1</code> to never unload.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06 — Check Ollama is Running</div>
+        <h4>Before Every Session</h4>
+        <p>On Mac, look for the 🦙 icon in your menu bar. On all systems, run <code class="code-inline">ollama serve</code> if Claude Code can't connect.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section fade-in">
+    <h2>Want My Personal CLAUDE.md Template?</h2>
+    <p>The one I use for marketing automations, n8n workflows, and client builds. Completely free.</p>
+    <a href="#" class="cta-comment" onclick="alert('Comment CLAUDE on the post — I\'ll DM it to you!'); return false;">
+      💬 Comment "CLAUDE"
+    </a>
+    <div class="cta-sub">
+      On my Instagram post · I'll DM it to you instantly<br><br>
+      Follow <a href="#">@tariqhamad</a> for more AI + Marketing builds
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built by <a href="#">@tariqhamad</a> · Claude Code × Ollama Guide · 2026
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(groupId, contentId) {
+    const group = document.getElementById(groupId);
+    const tabs = group.querySelectorAll('.os-tab');
+    const tabGroup = group.parentElement;
+
+    // Find all os-content siblings
+    const allContent = tabGroup.querySelectorAll('.os-content');
+    allContent.forEach(c => c.classList.remove('active'));
+
+    tabs.forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById(contentId).classList.add('active');
+  }
+
+  // Copy to clipboard
+  function copyCode(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Accordion
+  function toggleTrouble(item) {
+    const answer = item.querySelector('.trouble-a');
+    const isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.trouble-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.trouble-a').classList.remove('open');
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
